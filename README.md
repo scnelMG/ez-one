@@ -54,7 +54,7 @@
 | 팀 | 이은재 · 박민규 (2명) |
 | 박민규 담당 | 로그인·온보딩 · Chrome Extension · Notion 연동 ([개인 기여](#개인-기여)) |
 | 핵심 구현 | Spring Boot API, Vue SPA, Chrome Extension, MySQL/Flyway, Google OAuth, Notion `JOB_ONLY` 동기화 |
-| 검증 이력 | 2026-06-30 로컬 게이트 기록: Backend 231 tests(실패 0·오류 0·skip 2), Frontend 244 tests, Extension 320 tests. 현재 커밋 재실행 결과는 아님. 2026-11-19 `extensionAuth.test.js` 17개 재실행 통과 |
+| 검증 이력 | 2026-12-05 [로컬 실행 검증](#로컬-실행-검증-결과)에서 백엔드 기동과 브라우저 핵심 흐름을 확인했다. 2026-11-19 `extensionAuth.test.js` 17개 재실행 통과 |
 | 배포 | EC2/Nginx/systemd 배포 이력 · 공개 데모 접속 불가 (2026-12-05 확인) |
 | 발표 자료 | [최종 발표 PDF](./docs/presentations/ez-one-final-presentation.pdf) · [PPTX](./docs/presentations/ez-one-final-presentation.pptx) |
 
@@ -182,6 +182,19 @@ npm run build:local
 ```
 
 빌드 후 Chrome에서 `chrome://extensions`를 열고 개발자 모드를 켠 뒤 `extension/dist`를 로드한다. 운영 배포용 zip은 `npm run package` 또는 릴리즈 artifact packaging 스크립트로 만든다.
+
+### 로컬 실행 검증 결과
+
+2026-12-05에 `fcfdb0d` 기준으로 위 실행 절차를 확인했다. Windows PowerShell, JDK 17, Node.js 22, MySQL 8.4를 사용했다. 기존 DB와 격리된 빈 MySQL 인스턴스를 사용했고, Google OAuth 설정에는 로컬 검증용 임시 값을 넣어 이메일 로그인으로 진행했다.
+
+| 항목 | 확인 결과 |
+| --- | --- |
+| 백엔드·DB | `mvnw.cmd spring-boot:run`으로 기동했다. Flyway 마이그레이션 42개가 적용됐고, `http://localhost:8080/api/health`가 HTTP 200을 반환했다. |
+| 웹앱 | `npm run dev`로 `http://localhost:5173`에 접속했다. Chrome에서 이메일 회원가입 → 온보딩 건너뛰기 → 공고 직접 추가 → 자동 생성된 워크스페이스 열기를 확인했다. 새 브라우저 세션에서 다시 로그인해도 저장한 공고가 표시됐다. |
+| Chrome 확장 프로그램 | `npm run build:local`로 빌드하고 `extension/dist`를 Chrome에 로드해 팝업과 백그라운드 서비스 워커를 확인했다. |
+| 테스트 | `npm test`로 프론트엔드 255개, 확장 프로그램 369개가 통과했다. |
+
+Google OAuth·Notion 실계정 연동, 확장 프로그램의 외부 채용 사이트 공고 저장, 백엔드 전체 테스트는 이번 로컬 검증 범위에 포함하지 않았다.
 
 ## 검증과 배포
 
