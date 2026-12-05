@@ -30,11 +30,12 @@
 **설계 사례 — 연결 오류를 로그아웃으로 처리하지 않았다.** 인증 갱신이 401·403으로 거절되면 해당 세션을 정리하지만, 네트워크·일시적 서버 오류에는 저장된 세션을 보존한다. 이전 요청의 실패로 새 로그인 세션이 삭제되지 않도록 현재 refresh token도 대조한다. 해당 경계 조건은 위 인증 테스트에서 확인할 수 있다.
 
 <p align="center">
-  <a href="./docs/presentations/ez-one-final-presentation.pdf">최종 발표 자료 보기</a> ·
-  <a href="https://chromewebstore.google.com/detail/ez-one-job-saver/oamnhdoaefndncadifgaidefcjaomgdo?hl=ko">Chrome Web Store에서 확장 프로그램 설치</a>
+  <a href="./docs/presentations/ez-one-final-presentation.pdf">최종 발표 자료 보기</a>
 </p>
 
-> **서비스 접속 상태 (2026-10-11 확인):** 운영 주소 `ez-one.o-r.kr`의 TLS 인증서 만료로 정상 HTTPS 접속을 확인하지 못했다. 인증서 복구 전에는 아래 실제 화면과 발표 PDF로 프로젝트를 확인한다. [인증서 복구·검증 절차](./docs/tls-renewal.md)
+> **공개 데모 접속 불가 (2026-12-05 확인)**
+>
+> 기존 운영 주소 `ez-one.o-r.kr`에 HTTP와 HTTPS로 접속할 수 없어 배포 복구를 보류했다. Chrome 확장 프로그램의 로그인과 공고 저장도 운영 서버 연결이 필요하다. 프로젝트는 아래 실제 화면, [최종 발표 PDF](./docs/presentations/ez-one-final-presentation.pdf), [로컬 실행 안내](#로컬-실행)에서 확인할 수 있다. [운영 서버 점검 및 TLS 복구 절차](./docs/tls-renewal.md)
 
 <p align="center">
   <img src="./docs/assets/presentation/ez-one-dashboard-final-presentation.png" alt="최종 발표자료에 수록된 EZ-ONE 실제 대시보드 화면" width="960" />
@@ -54,7 +55,7 @@
 | 박민규 담당 | 로그인·온보딩 · Chrome Extension · Notion 연동 ([개인 기여](#개인-기여)) |
 | 핵심 구현 | Spring Boot API, Vue SPA, Chrome Extension, MySQL/Flyway, Google OAuth, Notion `JOB_ONLY` 동기화 |
 | 검증 이력 | 2026-06-30 로컬 게이트 기록: Backend 231 tests(실패 0·오류 0·skip 2), Frontend 244 tests, Extension 320 tests. 현재 커밋 재실행 결과는 아님. 2026-11-19 `extensionAuth.test.js` 17개 재실행 통과 |
-| 배포 | EC2/Nginx/systemd 배포 이력 · 현재 TLS 인증서 갱신 필요 (2026-10-11 확인) |
+| 배포 | EC2/Nginx/systemd 배포 이력 · 공개 데모 접속 불가 (2026-12-05 확인) |
 | 발표 자료 | [최종 발표 PDF](./docs/presentations/ez-one-final-presentation.pdf) · [PPTX](./docs/presentations/ez-one-final-presentation.pptx) |
 
 ## 프로젝트 소개
