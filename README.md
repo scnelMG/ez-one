@@ -148,13 +148,35 @@ Google 로그인 → 온보딩 → 공고 저장 → 장바구니 → 지원 워
 아래 명령은 **Windows PowerShell** 기준이다. JDK 17, Node.js/npm, 실행 중인 MySQL이 필요하다.
 
 1. [Backend 환경 변수 예시](./backend/.env.example), [Frontend 환경 변수 예시](./frontend/.env.example), [Extension 환경 변수 예시](./extension/.env.example)를 각 폴더의 `.env`로 복사한다. 기존 `.env`가 있으면 덮어쓰지 않는다.
-2. Backend에는 DB 접속 정보, Google OAuth client ID/secret, 서로 다른 JWT access/refresh secret을 입력한다. Frontend의 Google client ID와 redirect URI도 OAuth 설정과 일치시킨다.
+2. `backend/.env`에 DB 접속 정보와 서로 다른 `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`을 입력한다.
 3. 빈 MySQL DB와 계정·권한을 준비한다. 예시 파일의 `FLYWAY_ENABLED=true`로 첫 기동 시 Flyway가 스키마를 생성한다. `schema-mysql.sql`을 먼저 수동 실행하지 않는다. 기존 DB는 [DB 마이그레이션 정책](./docs/34_database-migration-policy.md)을 확인한다.
 4. Notion 연동을 시험할 때는 Notion OAuth 설정과 Base64로 인코딩한 32바이트 `NOTION_TOKEN_ENCRYPTION_KEY`가 추가로 필요하다. 실제 `.env`와 키는 커밋하지 않는다.
 
 환경 변수와 포트 기준은 [로컬 개발 문서](./docs/17_tech-stack-and-local-development.md)에서 확인할 수 있다.
 
-각 명령은 저장소 루트에서 시작하는 별도 터미널 기준이다.
+### Google OAuth 키 없이 이메일로 실행
+
+이메일 회원가입과 로그인은 Google OAuth 키 없이 사용할 수 있다. `npm run dev`는 시작할 때 Google 관련 환경 변수가 비어 있지 않은지 확인하므로, 복사한 `.env`에서 해당 줄을 아래 로컬 검증용 값으로 바꾼다.
+
+`backend/.env`
+
+```dotenv
+GOOGLE_CLIENT_ID=ez-one-local-smoke.invalid
+GOOGLE_CLIENT_SECRET=local-smoke-placeholder
+```
+
+`frontend/.env`
+
+```dotenv
+VITE_GOOGLE_CLIENT_ID=ez-one-local-smoke.invalid
+VITE_GOOGLE_REDIRECT_URI=http://localhost:5173/login/callback
+```
+
+아래 [Backend](#backend)와 [Frontend](#frontend) 명령으로 서버를 띄운 뒤 `http://localhost:5173`에서 **이메일로 로그인**을 선택한다. 처음에는 **회원가입** 탭에서 이름, 이메일, 비밀번호로 계정을 만든다. 이후 같은 계정으로 로그인할 수 있다.
+
+Google 로그인도 사용하려면 백엔드의 client ID와 secret을 실제 값으로 바꾸고, 프론트엔드의 client ID와 redirect URI를 Google OAuth 설정과 일치시킨다.
+
+아래 실행 명령은 각각 저장소 루트에서 시작하는 별도 터미널 기준이다.
 
 ### Backend
 
