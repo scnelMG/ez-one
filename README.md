@@ -216,7 +216,15 @@ npm run build:local
 | Chrome 확장 프로그램 | `npm run build:local`로 빌드하고 `extension/dist`를 Chrome에 로드해 팝업과 백그라운드 서비스 워커를 확인했다. |
 | 테스트 | `npm test`로 프론트엔드 255개, 확장 프로그램 369개가 통과했다. |
 
-Google OAuth·Notion 실계정 연동, 확장 프로그램의 외부 채용 사이트 공고 저장, 백엔드 전체 테스트는 이번 로컬 검증 범위에 포함하지 않았다.
+Google OAuth·Notion 실계정 연동, 확장 프로그램의 외부 채용 사이트 공고 저장, 백엔드 전체 테스트는 `fcfdb0d` 검증 범위에 포함하지 않았다.
+
+#### 이메일 인증 재검증
+
+2026-12-05에 `6cf5b41`의 [Google OAuth 키 없이 이메일로 실행](#google-oauth-키-없이-이메일로-실행) 절차를 따랐다. README의 OAuth 예시 값과 빈 MySQL 8.4.9로 `mvnw.cmd spring-boot:run`, `npm ci`, `npm run dev`를 실행했다. Flyway 마이그레이션 42개가 적용됐고, `/api/health`는 HTTP 200을 반환했다.
+
+- Chrome에서 이메일로 회원가입했다. `POST /api/auth/signup`이 HTTP 200을 반환했고, 온보딩을 건너뛴 뒤 대시보드가 열렸다.
+- 새 Chrome 세션에서 같은 이메일로 로그인했다. `POST /api/auth/login`과 `GET /api/me`가 HTTP 200을 반환했고, 같은 계정과 저장된 프로필을 확인했다.
+- 브라우저에서 관찰한 Google OAuth 엔드포인트 요청은 0건이었다. 전체 테스트 스위트는 이번 재검증에서 다시 실행하지 않았다.
 
 ## 검증과 배포
 
